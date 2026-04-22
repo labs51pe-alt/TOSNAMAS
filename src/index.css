@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Syne:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Ubuntu', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
+  
+  --color-brand-green: #00e87a;
+  --color-brand-amber: #f5a623;
+  --color-brand-red: #ff4f4f;
+}
+
+@layer base {
+  :root {
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --surface-light: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: rgba(15, 23, 42, 0.05);
+    --border-strong: rgba(15, 23, 42, 0.1);
+    --green-dim: rgba(0, 232, 122, 0.1);
+    --amber-dim: rgba(245, 166, 35, 0.1);
+    --red-dim: rgba(255, 79, 79, 0.1);
+  }
+
+  :root.dark {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface-light: #1f1f1f;
+    --text: #f0ede8;
+    --text-muted: #888888;
+    --border: rgba(255, 255, 255, 0.07);
+    --border-strong: rgba(255, 255, 255, 0.12);
+    --green-dim: rgba(0, 232, 122, 0.15);
+    --amber-dim: rgba(245, 166, 35, 0.15);
+    --red-dim: rgba(255, 79, 79, 0.15);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    @apply font-sans antialiased transition-colors duration-300;
+  }
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Custom Utilities to use CSS variables */
+.bg-brand-bg { background-color: var(--bg); }
+.bg-brand-surface { background-color: var(--surface); }
+.bg-brand-surface-light { background-color: var(--surface-light); }
+.text-brand-text { color: var(--text); }
+.text-brand-muted { color: var(--text-muted); }
+.border-brand-border { border-color: var(--border); }
+.border-brand-border-strong { border-color: var(--border-strong); }
+.bg-brand-green-dim { background-color: var(--green-dim); }
+.bg-brand-amber-dim { background-color: var(--amber-dim); }
+.bg-brand-red-dim { background-color: var(--red-dim); }
